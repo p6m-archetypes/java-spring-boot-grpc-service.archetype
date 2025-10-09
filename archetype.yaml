@@ -1,5 +1,5 @@
 ---
-description: "Spring Boot, Namespaced, Modular Microservice"
+description: "Java Spring Boot gRPC Domain Gateway, Modular"
 authors: ["Jimmie Fulton"]
 languages: ["Java"]
 frameworks: ["Spring", "Spring Boot", "JPA", "gRPC"]
