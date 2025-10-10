@@ -167,10 +167,31 @@ For complete property relationships, see [archetype.yaml](./archetype.yaml).
 
 This archetype is ideal for:
 
-1. **Enterprise Microservices**: Building scalable microservices with Spring Boot's enterprise patterns
-2. **High-Performance Services**: Services requiring efficient gRPC communication with strong typing
-3. **Data-Driven Applications**: Services with complex relational data models and JPA requirements
-4. **Financial Services**: Applications requiring ACID transactions and database consistency (CockroachDB)
+1. **Internal Microservices**: High-performance service-to-service communication within a service mesh
+   - Federated by GraphQL or REST gateways for frontend consumption
+   - Direct gRPC client communication from other backend services
+   - Not typically exposed directly to frontend applications
+
+2. **Platform Services**: Core domain services (products, users, orders, inventory)
+   - Strong typing with Protocol Buffers ensures API contracts
+   - Client stubs published as Maven artifacts for consumption by other services
+   - Often aggregated by GraphQL domain gateways for unified APIs
+
+3. **Enterprise Applications**: Services with complex relational data models and Spring patterns
+   - Spring Data JPA with Hibernate for ORM
+   - Liquibase for versioned database migrations
+   - Spring Boot Actuator for comprehensive monitoring
+
+4. **Financial & Data-Intensive Services**: Applications requiring ACID transactions and high throughput
+   - CockroachDB support for distributed SQL with strong consistency
+   - Efficient binary serialization with Protocol Buffers
+   - Streaming support for real-time data pipelines
+
+**Architectural Note**: gRPC services are typically internal and consumed by:
+- GraphQL gateways (federation/BFF pattern)
+- REST gateways (HTTP-to-gRPC proxy)
+- Other gRPC services (direct service-to-service)
+- Backend applications requiring high performance
 
 ## 📚 What's Inside
 
